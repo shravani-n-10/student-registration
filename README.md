@@ -1,5 +1,6 @@
 # 🎓 Student Registration System
 
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel)](https://student-registration-alpha-six.vercel.app)
 ![MERN Stack](https://img.shields.io/badge/Stack-MERN-blue?style=for-the-badge&logo=react)
 ![Security](https://img.shields.io/badge/Auth-JWT-brightgreen?style=for-the-badge)
 ![UI](https://img.shields.io/badge/UI-Glassmorphism-red?style=for-the-badge)
@@ -7,7 +8,7 @@
 
 A fully responsive, secure full-stack web application built on the MERN stack (MongoDB, Express, React, Node.js) for managing student data. Designed with a custom glassmorphism aesthetic and a dynamic, pure-CSS cosmic space background.
 
----
+**Check out the live application here: [https://student-registration-alpha-six.vercel.app](https://student-registration-alpha-six.vercel.app)**
 
 ## ✨ Features
 - **Secure Authentication**: JWT-based user registration and login with fully encrypted passwords using `bcrypt`. Route protection blocks unauthorized access.
