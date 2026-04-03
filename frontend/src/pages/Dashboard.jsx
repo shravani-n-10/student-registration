@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import API_BASE_URL from '../api/config';
 
 export default function Dashboard() {
   const [students, setStudents] = useState([]);
@@ -7,7 +8,7 @@ export default function Dashboard() {
   const [msg, setMsg] = useState({ text: '', color: '' });
   const navigate = useNavigate();
   
-  const API_URL = "http://localhost:3000/students";
+  const API_URL = `${API_BASE_URL}/students`;
   const token = localStorage.getItem('token');
 
   const showMessage = (text, color) => {

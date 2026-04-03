@@ -29,7 +29,15 @@ A fully responsive, secure full-stack web application built on the MERN stack (M
 
 ---
 
-## 🚀 Installation & Local Setup
+## 🚀 Deployment Guide
+This application is ready for cloud deployment! Follow the **[DEPLOYMENT.md](./DEPLOYMENT.md)** guide for step-by-step instructions on setting up:
+- **Backend** on [Render](https://render.com)
+- **Frontend** on [Vercel](https://vercel.com)
+- **Database** on [MongoDB Atlas](https://mongodb.com)
+
+---
+
+## 💻 Local Setup & Development
 
 ### 1. Clone the repository
 ```bash
@@ -50,23 +58,24 @@ PORT=3000
 JWT_SECRET=your_super_secret_jwt_key
 ```
 
+Run the backend:
+```bash
+npm run dev
+```
+
 ### 3. Set up the Frontend
 ```bash
 cd ../frontend
 npm install
 ```
 
-### 4. Run the Application
-You will need two terminal tabs open.
-**Terminal 1 (Backend - Port 3000):**
-```bash
-cd backend
-npm run dev
+Create a `.env` file in the `frontend/` directory:
+```env
+VITE_API_BASE_URL=http://localhost:3000
 ```
 
-**Terminal 2 (Frontend - Port 5173):**
+Run the frontend:
 ```bash
-cd frontend
 npm run dev
 ```
 

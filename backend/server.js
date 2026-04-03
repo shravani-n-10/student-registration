@@ -13,23 +13,32 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret_for_development';
 
-app.use(cors());
+app.use(cors()); // Allow all for simplicity in production
 app.use(express.json());
 
 // connect to DB
 const connectDB = async () => {
     try {
-        await mongoose.connect(process.env.MONGO_URI);
+        const mongoURI = process.env.MONGO_URI || process.env.MONGODB_URI;
+        if (!mongoURI) throw new Error("No Mongo URI provided");
+        
+        await mongoose.connect(mongoURI);
         console.log("Connected to MongoDB Atlas");
     } catch (err) {
-        console.log("Atlas connection failed. Falling back to local In-Memory MongoDB...");
-        try {
-            const mongoServer = await MongoMemoryServer.create();
-            const uri = mongoServer.getUri();
-            await mongoose.connect(uri);
-            console.log("Connected to Local In-Memory MongoDB successfully! You don't need the internet.");
-        } catch (memErr) {
-            console.error("Failed to start Mem DB:", memErr);
+        console.log("Atlas connection failed. Reason:", err.message);
+        // Only use memory server in local dev, not production
+        if (process.env.NODE_ENV !== 'production') {
+            try {
+                const mongoServer = await MongoMemoryServer.create();
+                const uri = mongoServer.getUri();
+                await mongoose.connect(uri);
+                console.log("Connected to Local In-Memory MongoDB successfully! (Offline Mode)");
+            } catch (memErr) {
+                console.error("Failed to start Mem DB:", memErr);
+            }
+        } else {
+            console.error("PRODUCTION ERROR: Could not connect to MongoDB Atlas. Ensure MONGO_URI is set in Render Dashboard.");
+            process.exit(1);
         }
     }
 };
